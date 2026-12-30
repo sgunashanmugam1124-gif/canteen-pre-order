@@ -160,62 +160,6 @@
     }
   }
 
-  function setupPreOrderForm() {
-    const form = document.getElementById("preorder-form");
-    const confirmBox = document.getElementById("order-confirmation");
-    if (!form || !confirmBox) return;
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const studentName = document.getElementById("student-name")?.value.trim() || "";
-      const studentRoll = document.getElementById("student-roll")?.value.trim() || "";
-      const studentId = document.getElementById("student-id")?.value.trim() || "";
-      const pickupSlot = document.getElementById("pickup-slot")?.value.trim() || "";
-      const { count, total } = getCartSummary();
-
-      if (count === 0) {
-        confirmBox.hidden = false;
-        confirmBox.innerHTML = `<strong>Please add at least one menu item before placing an order.</strong>`;
-        return;
-      }
-
-      if (!ALLOWED_SLOTS.includes(pickupSlot)) {
-        confirmBox.hidden = false;
-        confirmBox.innerHTML = `<strong>Booking is allowed only for Break Time, Lunch Time, or Evening Break Time.</strong>`;
-        return;
-      }
-
-      const token = "TKN-" + Math.floor(1000 + Math.random() * 9000);
-      const itemsSummary = cart.map((i) => `${i.name} x${i.qty}`).join(", ");
-
-      confirmBox.hidden = false;
-      confirmBox.innerHTML = `
-        <strong>Order Confirmed!</strong><br />
-        Token: <strong>${token}</strong><br />
-        Student: <strong>${studentName}</strong> (${studentRoll} | ID: ${studentId})<br />
-        Pickup Slot: <strong>${pickupSlot}</strong><br />
-        Items: <strong>${itemsSummary}</strong> | Total: <strong>₹${total}</strong>
-      `;
-
-      if (window.CanteenOrderHistory && typeof window.CanteenOrderHistory.addOrder === "function") {
-        window.CanteenOrderHistory.addOrder({
-          token,
-          studentName,
-          studentRoll,
-          studentId,
-          pickupSlot,
-          items: itemsSummary,
-          total
-        });
-      }
-
-      clearCart();
-      form.reset();
-      setupSlotRestriction();
-    });
-  }
-
   window.CanteenCart = {
     addItem,
     clearCart,
@@ -226,7 +170,6 @@
     setupMenuAddButtons();
     setupCartControls();
     setupSlotRestriction();
-    setupPreOrderForm();
     renderCart();
   });
 })();
