@@ -1,121 +1,266 @@
-const cart = new Map();
-
-function getMenuItems() {
-  const cards = document.querySelectorAll(".menu-card");
-  return Array.from(cards).map((card, index) => {
-    const name = card.querySelector("h4")?.textContent.trim() || `Item ${index + 1}`;
-    const priceText = card.querySelector(".price")?.textContent || "0";
-    const price = Number(priceText.replace(/[^\d.]/g, "")) || 0;
-    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    return { id, name, price, card };
-  });
+:root {
+  --green-dark: #14532d;
+  --green-main: #16a34a;
+  --green-light: #dcfce7;
+  --green-soft: #f0fdf4;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+  --white: #ffffff;
+  --border-green: #bbf7d0;
 }
 
-function ensureCartPanel() {
-  let panel = document.getElementById("cart-panel");
-  if (panel) return panel;
-
-  const main = document.querySelector("main.container") || document.body;
-  panel = document.createElement("section");
-  panel.id = "cart-panel";
-  panel.className = "cart-panel";
-  panel.innerHTML = `
-    <h3>Your Cart</h3>
-    <div id="cart-items">No items added yet.</div>
-    <p class="cart-total-row">Total: <strong id="cart-total">₹0</strong></p>
-  `;
-  main.appendChild(panel);
-  return panel;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-function addItem(item) {
-  const existing = cart.get(item.id);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.set(item.id, { id: item.id, name: item.name, price: item.price, qty: 1 });
-  }
-  renderCart();
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--green-soft);
+  color: var(--text-dark);
+  line-height: 1.5;
 }
 
-function updateQty(id, delta) {
-  const existing = cart.get(id);
-  if (!existing) return;
-  const nextQty = existing.qty + delta;
-  if (nextQty <= 0) {
-    cart.delete(id);
-  } else {
-    existing.qty = nextQty;
-  }
-  renderCart();
+.top-bar {
+  background-color: var(--green-dark);
+  color: var(--white);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
-function getCartSummary() {
-  let count = 0;
-  let total = 0;
-  const items = [];
-  for (const item of cart.values()) {
-    count += item.qty;
-    total += item.price * item.qty;
-    items.push(item);
-  }
-  return { count, total, items };
+.brand h1 {
+  font-size: 1.25rem;
 }
 
-function renderCart() {
-  ensureCartPanel();
-  const { count, total, items } = getCartSummary();
-
-  const countEl = document.getElementById("cart-count");
-  const totalEl = document.getElementById("cart-total");
-  const itemsEl = document.getElementById("cart-items");
-
-  if (countEl) countEl.textContent = String(count);
-  if (totalEl) totalEl.textContent = `₹${total}`;
-
-  if (!itemsEl) return;
-  if (items.length === 0) {
-    itemsEl.textContent = "No items added yet.";
-    return;
-  }
-
-  itemsEl.innerHTML = items
-    .map(
-      (item) => `
-      <div class="cart-row" data-id="${item.id}">
-        <span>${item.name} (₹${item.price})</span>
-        <div class="qty-controls">
-          <button type="button" class="qty-dec" data-id="${item.id}">-</button>
-          <span class="qty-val">${item.qty}</span>
-          <button type="button" class="qty-inc" data-id="${item.id}">+</button>
-        </div>
-      </div>
-    `
-    )
-    .join("");
+.brand p {
+  font-size: 0.85rem;
+  color: var(--green-light);
 }
 
-function initCart() {
-  const menuItems = getMenuItems();
-  menuItems.forEach((item) => {
-    const btn = item.card.querySelector(".btn-green");
-    if (btn) {
-      btn.addEventListener("click", () => addItem(item));
-    }
-  });
-
-  ensureCartPanel();
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof HTMLElement)) return;
-    const id = target.dataset.id;
-    if (!id) return;
-    if (target.classList.contains("qty-inc")) updateQty(id, 1);
-    if (target.classList.contains("qty-dec")) updateQty(id, -1);
-  });
-
-  window.CanteenCart = { addItem, updateQty, getCartSummary };
-  renderCart();
+.cart-badge {
+  background-color: var(--green-main);
+  color: var(--white);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  white-space: nowrap;
 }
 
-document.addEventListener("DOMContentLoaded", initCart);
+.container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+  color: var(--white);
+  padding: 24px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+
+.hero-banner h2 {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.hero-banner p {
+  color: var(--green-light);
+}
+
+.menu-section h3 {
+  font-size: 1.2rem;
+  color: var(--green-dark);
+  margin-bottom: 14px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.menu-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-green);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-card h4 {
+  font-size: 1.05rem;
+  color: var(--green-dark);
+}
+
+.menu-card .desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 1rem;
+  color: var(--green-dark);
+}
+
+.btn-green {
+  background-color: var(--green-main);
+  color: var(--white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-green:hover {
+  background-color: var(--green-dark);
+}
+
+.cart-panel,
+.preorder-section,
+.history-section {
+  background-color: var(--white);
+  border: 1px solid var(--border-green);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 20px;
+}
+
+.cart-panel h3,
+.preorder-section h3,
+.history-section h3 {
+  color: var(--green-dark);
+  margin-bottom: 12px;
+}
+
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--green-light);
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-controls button {
+  background-color: var(--green-light);
+  color: var(--green-dark);
+  border: 1px solid var(--green-main);
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cart-total-row {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  color: var(--green-dark);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--green-dark);
+  font-weight: bold;
+}
+
+.form-field input,
+.form-field select {
+  padding: 10px 12px;
+  border: 1px solid var(--border-green);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background-color: var(--green-soft);
+}
+
+.btn-submit-order {
+  background-color: var(--green-dark);
+  color: var(--white);
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-submit-order:hover {
+  background-color: var(--green-main);
+}
+
+.order-confirmation {
+  margin-top: 14px;
+  background-color: var(--green-light);
+  border-left: 4px solid var(--green-main);
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+.order-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-card {
+  background-color: var(--green-soft);
+  border: 1px solid var(--border-green);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.order-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.status-pill {
+  background-color: var(--green-main);
+  color: var(--white);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.order-items-text {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
