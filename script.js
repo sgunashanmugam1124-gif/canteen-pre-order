@@ -1,266 +1,234 @@
-:root {
-  --green-dark: #14532d;
-  --green-main: #16a34a;
-  --green-light: #dcfce7;
-  --green-soft: #f0fdf4;
-  --text-dark: #0f172a;
-  --text-muted: #475569;
-  --white: #ffffff;
-  --border-green: #bbf7d0;
-}
+(() => {
+  const ALLOWED_SLOTS = [
+    "Break Time (10:30 AM - 10:45 AM)",
+    "Lunch Time (12:45 PM - 01:15 PM)",
+    "Evening Break Time (04:15 PM - 04:30 PM)"
+  ];
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  const cart = [];
 
-body {
-  font-family: Arial, sans-serif;
-  background-color: var(--green-soft);
-  color: var(--text-dark);
-  line-height: 1.5;
-}
+  function getCartSummary() {
+    let count = 0;
+    let total = 0;
+    for (const item of cart) {
+      count += item.qty;
+      total += item.qty * item.price;
+    }
+    return { count, total };
+  }
 
-.top-bar {
-  background-color: var(--green-dark);
-  color: var(--white);
-  padding: 16px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
+  function clearCart() {
+    cart.length = 0;
+    renderCart();
+  }
 
-.brand h1 {
-  font-size: 1.25rem;
-}
+  function renderCart() {
+    const { count, total } = getCartSummary();
 
-.brand p {
-  font-size: 0.85rem;
-  color: var(--green-light);
-}
+    const badgeCountEl = document.getElementById("cart-count");
+    if (badgeCountEl) {
+      badgeCountEl.textContent = String(count);
+    }
 
-.cart-badge {
-  background-color: var(--green-main);
-  color: var(--white);
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: bold;
-  white-space: nowrap;
-}
+    const menuSection = document.querySelector(".menu-section");
+    let cartPanel = document.getElementById("cart-panel");
 
-.container {
-  max-width: 900px;
-  margin: 24px auto;
-  padding: 0 16px;
-}
+    if (!cartPanel && menuSection) {
+      cartPanel = document.createElement("section");
+      cartPanel.id = "cart-panel";
+      cartPanel.className = "cart-panel";
+      menuSection.insertAdjacentElement("afterend", cartPanel);
+    }
 
-.hero-banner {
-  background: linear-gradient(135deg, var(--green-main), var(--green-dark));
-  color: var(--white);
-  padding: 24px;
-  border-radius: 14px;
-  margin-bottom: 24px;
-}
+    if (!cartPanel) return;
 
-.hero-banner h2 {
-  font-size: 1.4rem;
-  margin-bottom: 6px;
-}
+    if (cart.length === 0) {
+      cartPanel.innerHTML = `
+        <h3>Your Cart</h3>
+        <p class="empty-msg">Your cart is empty. Click <strong>Add</strong> on any menu item.</p>
+        <div class="cart-total-row">Total: <strong>₹0</strong></div>
+      `;
+      return;
+    }
 
-.hero-banner p {
-  color: var(--green-light);
-}
+    const rowsHtml = cart
+      .map(
+        (item, index) => `
+        <div class="cart-row">
+          <div>
+            <strong>${item.name}</strong>
+            <div>₹${item.price} each</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-dec" data-index="${index}" aria-label="Decrease quantity">-</button>
+            <span>${item.qty}</span>
+            <button type="button" class="qty-inc" data-index="${index}" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+      `
+      )
+      .join("");
 
-.menu-section h3 {
-  font-size: 1.2rem;
-  color: var(--green-dark);
-  margin-bottom: 14px;
-}
+    cartPanel.innerHTML = `
+      <h3>Your Cart</h3>
+      ${rowsHtml}
+      <div class="cart-total-row">Total: <strong>₹${total}</strong></div>
+    `;
+  }
 
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-}
+  function addItem(newItem) {
+    const name = String(newItem.name || "").trim();
+    const price = Number(newItem.price) || 0;
+    if (!name || price <= 0) return;
 
-.menu-card {
-  background-color: var(--white);
-  border: 1px solid var(--border-green);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-}
+    const existing = cart.find((i) => i.name === name);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ name, price, qty: 1 });
+    }
+    renderCart();
+  }
 
-.menu-card h4 {
-  font-size: 1.05rem;
-  color: var(--green-dark);
-}
+  function setupMenuAddButtons() {
+    const cards = document.querySelectorAll(".menu-card");
+    cards.forEach((card) => {
+      const btn = card.querySelector("button");
+      if (!btn) return;
 
-.menu-card .desc {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
+      btn.addEventListener("click", () => {
+        const nameEl = card.querySelector("h4, h3");
+        const priceEl = card.querySelector(".price");
+        const name = nameEl ? nameEl.textContent.trim() : "Item";
+        const rawPrice = priceEl ? priceEl.textContent : "0";
+        const price = Number(String(rawPrice).replace(/[^\d.]/g, "")) || 0;
+        addItem({ name, price });
+      });
+    });
+  }
 
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 8px;
-}
+  function setupCartControls() {
+    document.addEventListener("click", (event) => {
+      const decBtn = event.target.closest(".qty-dec");
+      const incBtn = event.target.closest(".qty-inc");
 
-.price {
-  font-weight: bold;
-  font-size: 1rem;
-  color: var(--green-dark);
-}
+      if (decBtn) {
+        const idx = Number(decBtn.dataset.index);
+        if (cart[idx]) {
+          cart[idx].qty -= 1;
+          if (cart[idx].qty <= 0) {
+            cart.splice(idx, 1);
+          }
+          renderCart();
+        }
+      }
 
-.btn-green {
-  background-color: var(--green-main);
-  color: var(--white);
-  border: none;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
+      if (incBtn) {
+        const idx = Number(incBtn.dataset.index);
+        if (cart[idx]) {
+          cart[idx].qty += 1;
+          renderCart();
+        }
+      }
+    });
+  }
 
-.btn-green:hover {
-  background-color: var(--green-dark);
-}
+  function setupSlotRestriction() {
+    const slotSelect = document.getElementById("pickup-slot");
+    if (!slotSelect) return;
 
-.cart-panel,
-.preorder-section,
-.history-section {
-  background-color: var(--white);
-  border: 1px solid var(--border-green);
-  border-radius: 12px;
-  padding: 18px;
-  margin-top: 20px;
-}
+    slotSelect.innerHTML = `<option value="">Select allowed slot</option>`;
+    ALLOWED_SLOTS.forEach((slot) => {
+      const opt = document.createElement("option");
+      opt.value = slot;
+      opt.textContent = slot;
+      slotSelect.appendChild(opt);
+    });
 
-.cart-panel h3,
-.preorder-section h3,
-.history-section h3 {
-  color: var(--green-dark);
-  margin-bottom: 12px;
-}
+    const preorderSection = document.getElementById("preorder-section");
+    if (preorderSection && !document.getElementById("slot-rule-note")) {
+      const note = document.createElement("p");
+      note.id = "slot-rule-note";
+      note.style.fontSize = "0.85rem";
+      note.style.marginBottom = "10px";
+      note.textContent =
+        "Pre-orders are allowed only during Break Time, Lunch Time, and Evening Break Time.";
+      const form = document.getElementById("preorder-form");
+      if (form) {
+        preorderSection.insertBefore(note, form);
+      }
+    }
+  }
 
-.cart-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--green-light);
-}
+  function setupPreOrderForm() {
+    const form = document.getElementById("preorder-form");
+    const confirmBox = document.getElementById("order-confirmation");
+    if (!form || !confirmBox) return;
 
-.qty-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
 
-.qty-controls button {
-  background-color: var(--green-light);
-  color: var(--green-dark);
-  border: 1px solid var(--green-main);
-  border-radius: 6px;
-  width: 28px;
-  height: 28px;
-  font-weight: bold;
-  cursor: pointer;
-}
+      const studentName = document.getElementById("student-name")?.value.trim() || "";
+      const studentRoll = document.getElementById("student-roll")?.value.trim() || "";
+      const studentId = document.getElementById("student-id")?.value.trim() || "";
+      const pickupSlot = document.getElementById("pickup-slot")?.value.trim() || "";
+      const { count, total } = getCartSummary();
 
-.cart-total-row {
-  margin-top: 12px;
-  font-size: 1.05rem;
-  color: var(--green-dark);
-}
+      if (count === 0) {
+        confirmBox.hidden = false;
+        confirmBox.innerHTML = `<strong>Please add at least one menu item before placing an order.</strong>`;
+        return;
+      }
 
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-  margin-bottom: 14px;
-}
+      if (!ALLOWED_SLOTS.includes(pickupSlot)) {
+        confirmBox.hidden = false;
+        confirmBox.innerHTML = `<strong>Booking is allowed only for Break Time, Lunch Time, or Evening Break Time.</strong>`;
+        return;
+      }
 
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.9rem;
-  color: var(--green-dark);
-  font-weight: bold;
-}
+      const token = "TKN-" + Math.floor(1000 + Math.random() * 9000);
+      const itemsSummary = cart.map((i) => `${i.name} x${i.qty}`).join(", ");
 
-.form-field input,
-.form-field select {
-  padding: 10px 12px;
-  border: 1px solid var(--border-green);
-  border-radius: 8px;
-  font-size: 0.95rem;
-  background-color: var(--green-soft);
-}
+      confirmBox.hidden = false;
+      confirmBox.innerHTML = `
+        <strong>Order Confirmed!</strong><br />
+        Token: <strong>${token}</strong><br />
+        Student: <strong>${studentName}</strong> (${studentRoll} | ID: ${studentId})<br />
+        Pickup Slot: <strong>${pickupSlot}</strong><br />
+        Items: <strong>${itemsSummary}</strong> | Total: <strong>₹${total}</strong>
+      `;
 
-.btn-submit-order {
-  background-color: var(--green-dark);
-  color: var(--white);
-  border: none;
-  padding: 11px 18px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
+      if (window.CanteenOrderHistory && typeof window.CanteenOrderHistory.addOrder === "function") {
+        window.CanteenOrderHistory.addOrder({
+          token,
+          studentName,
+          studentRoll,
+          studentId,
+          pickupSlot,
+          items: itemsSummary,
+          total
+        });
+      }
 
-.btn-submit-order:hover {
-  background-color: var(--green-main);
-}
+      clearCart();
+      form.reset();
+      setupSlotRestriction();
+    });
+  }
 
-.order-confirmation {
-  margin-top: 14px;
-  background-color: var(--green-light);
-  border-left: 4px solid var(--green-main);
-  padding: 12px 14px;
-  border-radius: 8px;
-}
+  window.CanteenCart = {
+    addItem,
+    clearCart,
+    getCartSummary
+  };
 
-.order-history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+  document.addEventListener("DOMContentLoaded", () => {
+    setupMenuAddButtons();
+    setupCartControls();
+    setupSlotRestriction();
+    setupPreOrderForm();
+    renderCart();
+  });
+})();
 
-.order-card {
-  background-color: var(--green-soft);
-  border: 1px solid var(--border-green);
-  border-radius: 10px;
-  padding: 12px;
-}
-
-.order-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-.status-pill {
-  background-color: var(--green-main);
-  color: var(--white);
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: bold;
-}
-
-.order-items-text {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-top: 4px;
-}
 
