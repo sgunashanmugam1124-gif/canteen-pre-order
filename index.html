@@ -3,96 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campus Canteen Pre-Order</title>
+  <title>GreenLeaf Canteen Pre-Order</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="top-bar">
-    <div class="brand">
-      <h1>🌿 GreenLeaf Canteen</h1>
-      <p>Quick Pre-Order • Skip the Queue</p>
-    </div>
-    <div class="cart-badge">
-      Cart: <span id="cart-count">0</span> items
-    </div>
+  <header class="site-header">
+    <h1>GreenLeaf Canteen Pre-Order</h1>
+    <p class="tagline">Fresh campus meals • Fast token pickup</p>
+    <div class="cart-badge">Cart Items: <span id="cart-count">0</span></div>
   </header>
 
   <main class="container">
-    <section class="hero-banner">
-      <h2>Fresh Meals Ready on Time</h2>
-      <p>Select your favorite snacks & meals and pick them up easily.</p>
-    </section>
-
     <section class="menu-section">
-      <h3>Today's Menu</h3>
+      <h2>Canteen Menu</h2>
+
       <div class="menu-grid">
-        <article class="menu-card">
-          <h4>Masala Dosa</h4>
-          <p class="desc">Crispy dosa served with sambar & chutney.</p>
-          <div class="card-footer">
-            <span class="price">₹50</span>
-            <button class="btn-green" type="button">Add</button>
-          </div>
-        </article>
-
-        <article class="menu-card">
+        <!-- முக்கிய ஐட்டங்கள் (படங்களுடன்) -->
+        <div class="menu-card">
+          <img src="veg-fried-rice.jpg" alt="Veg Fried Rice" class="menu-img" />
           <h4>Veg Fried Rice</h4>
-          <p class="desc">Wok-tossed rice with fresh vegetables.</p>
-          <div class="card-footer">
-            <span class="price">₹70</span>
-            <button class="btn-green" type="button">Add</button>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <h4>Cold Coffee</h4>
-          <p class="desc">Chilled creamy coffee for a quick refresh.</p>
-          <div class="card-footer">
-            <span class="price">₹40</span>
-            <button class="btn-green" type="button">Add</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="preorder-section" id="preorder-section">
-      <h3>Pre-Order & Token Details</h3>
-      <form id="preorder-form" class="preorder-form">
-        <div class="form-grid">
-          <label class="form-field">
-            <span>Student Name</span>
-            <input type="text" id="student-name" name="studentName" placeholder="e.g., Jaya A" required />
-          </label>
-
-          <label class="form-field">
-            <span>Student Roll Number</span>
-            <input type="text" id="student-roll" name="studentRoll" placeholder="e.g., 26CS033" required />
-          </label>
-
-          <label class="form-field">
-            <span>Student ID Card Number</span>
-            <input type="text" id="student-id" name="studentId" placeholder="e.g., LICET-2026-033" required />
-          </label>
-
-          <label class="form-field">
-            <span>Pickup Time Slot</span>
-            <select id="pickup-slot" name="pickupSlot" required>
-              <option value="">Select slot</option>
-            </select>
-          </label>
+          <p class="price">₹70</p>
+          <button type="button">Add</button>
         </div>
 
-        <button type="submit" class="btn-submit-order">Generate Token & Place Pre-Order</button>
-      </form>
+        <div class="menu-card">
+          <img src="masala-dosa.jpg" alt="Masala Dosa" class="menu-img" />
+          <h4>Masala Dosa</h4>
+          <p class="price">₹60</p>
+          <button type="button">Add</button>
+        </div>
 
-      <div id="order-confirmation" class="order-confirmation" hidden></div>
+        <div class="menu-card">
+          <img src="cold-coffee.jpg" alt="Cold Coffee" class="menu-img" />
+          <h4>Cold Coffee</h4>
+          <p class="price">₹45</p>
+          <button type="button">Add</button>
+        </div>
+
+        <div class="menu-card">
+          <img src="samosa.jpg" alt="Samosa" class="menu-img" />
+          <h4>Samosa</h4>
+          <p class="price">₹20</p>
+          <button type="button">Add</button>
+        </div>
+
+        <div class="menu-card">
+          <img src="paneer-roll.jpg" alt="Paneer Roll" class="menu-img" />
+          <h4>Paneer Roll</h4>
+          <p class="price">₹65</p>
+          <button type="button">Add</button>
+        </div>
+
+        <!-- கூடுதல் மெனு ஐட்டங்கள் -->
+        <div class="menu-card">
+          <h4>Idli (2 pcs)</h4>
+          <p class="price">₹35</p>
+          <button type="button">Add</button>
+        </div>
+
+        <div class="menu-card">
+          <h4>Plain Dosa</h4>
+          <p class="price">₹45</p>
+          <button type="button">Add</button>
+        </div>
+
+        <div class="menu-card">
+          <h4>Chapati Curry</h4>
+          <p class="price">₹55</p>
+          <button type="button">Add</button>
+        </div>
+
+        <div class="menu-card">
+          <h4>Veg Meals</h4>
+          <p class="price">₹85</p>
+          <button type="button">Add</button>
+        </div>
+
+        <div class="menu-card">
+          <h4>Veg Noodles</h4>
+          <p class="price">₹70</p>
+          <button type="button">Add</button>
+        </div>
+
+        <div class="menu-card">
+          <h4>Puff</h4>
+          <p class="price">₹25</p>
+          <button type="button">Add</button>
+        </div>
+
+        <div class="menu-card">
+          <h4>Filter Coffee</h4>
+          <p class="price">₹25</p>
+          <button type="button">Add</button>
+        </div>
+
+        <div class="menu-card">
+          <h4>Lemon Juice</h4>
+          <p class="price">₹20</p>
+          <button type="button">Add</button>
+        </div>
+      </div>
     </section>
 
-    <section class="history-section" id="order-history-section">
-      <h3>Order History</h3>
-      <div id="order-history-list" class="order-history-list">
-        <p class="empty-msg">No pre-orders placed yet.</p>
-      </div>
+    <section id="preorder-section" class="preorder-section">
+      <h2>Student Pre-Order Details</h2>
+      <form id="preorder-form">
+        <div class="form-group">
+          <label for="student-name">Student Name</label>
+          <input id="student-name" type="text" placeholder="e.g., Jaya A" required />
+        </div>
+
+        <div class="form-group">
+          <label for="student-roll">Roll Number</label>
+          <input id="student-roll" type="text" placeholder="e.g., 26CS033" required />
+        </div>
+
+        <div class="form-group">
+          <label for="student-id">Student ID Card Number</label>
+          <input id="student-id" type="text" placeholder="e.g., LICET-2026-033" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pickup-slot">Pickup Time Slot</label>
+          <select id="pickup-slot" required>
+            <option value="">Select allowed slot</option>
+          </select>
+        </div>
+
+        <button type="submit">Generate Token &amp; Place Pre-Order</button>
+      </form>
+
+      <div id="order-confirmation" class="confirmation-box" hidden></div>
+    </section>
+
+    <section id="history-section" class="history-section">
+      <h2>Order History</h2>
+      <div id="order-history-list"></div>
     </section>
   </main>
 
@@ -100,5 +146,6 @@
   <script src="preorder-status.js"></script>
 </body>
 </html>
+
 
 
