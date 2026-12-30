@@ -6,29 +6,27 @@
 }
 
 body {
-  background-color: #dcf2e3;
+  background-color: #d8f3dc;
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(34, 197, 94, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.14) 0%, transparent 40%),
-    radial-gradient(rgba(21, 128, 61, 0.16) 1.3px, transparent 1.3px),
-    linear-gradient(160deg, #e3f6e9 0%, #c8ebd4 50%, #dff4e6 100%);
-  background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
-  color: #14331f;
+    radial-gradient(circle at 15% 15%, rgba(34, 197, 94, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.18) 0%, transparent 40%),
+    linear-gradient(160deg, #e6f7ea 0%, #c7ebd0 55%, #dcf4e3 100%);
+  color: #132a1c;
   line-height: 1.5;
   min-height: 100vh;
 }
 
 .site-header {
-  background: linear-gradient(135deg, #0f6b32, #1ea853, #27c462);
+  background: linear-gradient(135deg, #146c36, #1ea853, #28c765);
   color: #ffffff;
-  padding: 24px 16px;
+  padding: 22px 16px;
   text-align: center;
-  box-shadow: 0 6px 20px rgba(15, 107, 50, 0.28);
+  box-shadow: 0 6px 18px rgba(20, 108, 54, 0.25);
   border-bottom: 3px solid #86efac;
 }
 
 .site-header h1 {
-  font-size: 1.72rem;
+  font-size: 1.65rem;
   margin-bottom: 5px;
   display: inline-flex;
   align-items: center;
@@ -36,15 +34,10 @@ body {
   gap: 8px;
 }
 
-.leaf-icon {
-  font-size: 1.65rem;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-}
-
 .tagline {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   opacity: 0.96;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .cart-badge {
@@ -52,34 +45,43 @@ body {
   background-color: #ffffff;
   color: #145c2e;
   font-weight: 700;
-  padding: 6px 15px;
+  padding: 6px 14px;
   border-radius: 999px;
   font-size: 0.9rem;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
 }
 
 .container {
   max-width: 960px;
-  margin: 22px auto;
-  padding: 0 14px 44px;
+  margin: 20px auto;
+  padding: 0 14px 40px;
 }
 
-section {
-  background-color: rgba(255, 255, 255, 0.95);
+section,
+.cart-panel {
+  background-color: #ffffff;
   border: 1px solid #b7e1c4;
   border-top: 4px solid #16a34a;
-  border-radius: 16px;
+  border-radius: 15px;
   padding: 18px;
-  margin-bottom: 22px;
-  box-shadow: 0 10px 24px rgba(20, 92, 46, 0.1);
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(20, 92, 46, 0.08);
 }
 
-h2 {
+h2,
+.cart-panel h3 {
   color: #146534;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   margin-bottom: 14px;
   border-bottom: 2px solid #dcfce7;
   padding-bottom: 6px;
+}
+
+.category-title {
+  color: #15803d;
+  font-size: 1.05rem;
+  margin: 16px 0 10px;
+  padding-left: 8px;
+  border-left: 4px solid #22c55e;
 }
 
 .menu-grid {
@@ -89,10 +91,10 @@ h2 {
 }
 
 .menu-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f2fbf5 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f1fbf4 100%);
   border: 1px solid #bfe3cb;
-  border-radius: 13px;
-  padding: 13px;
+  border-radius: 12px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -100,9 +102,9 @@ h2 {
 }
 
 .menu-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: #16a34a;
-  box-shadow: 0 8px 18px rgba(22, 101, 52, 0.15);
+  box-shadow: 0 6px 14px rgba(22, 101, 52, 0.12);
 }
 
 .menu-card h4 {
@@ -114,89 +116,46 @@ h2 {
 .price {
   font-weight: 700;
   color: #15803d;
-  font-size: 1rem;
+  font-size: 0.98rem;
   margin-bottom: 10px;
 }
 
-/* கலர்ஃபுல் பட்டன்கள் */
-.menu-card button {
+button {
   background: linear-gradient(135deg, #16a34a, #22c55e);
   color: #ffffff;
   border: none;
   border-radius: 9px;
-  padding: 9px 12px;
+  padding: 9px 14px;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 4px 10px rgba(22, 163, 74, 0.28);
-  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  transition: transform 0.1s ease, filter 0.15s ease;
 }
 
-.menu-card button:hover {
-  filter: brightness(1.06);
-  box-shadow: 0 6px 14px rgba(22, 163, 74, 0.36);
+button:hover {
+  filter: brightness(1.05);
 }
 
-.menu-card button:active {
-  transform: scale(0.96);
+button:active {
+  transform: scale(0.97);
 }
 
 button[type="submit"] {
   width: 100%;
   background: linear-gradient(135deg, #0f766e, #16a34a, #22c55e);
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
   padding: 12px 16px;
   font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 5px 14px rgba(15, 118, 110, 0.3);
-  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
-
-button[type="submit"]:hover {
-  filter: brightness(1.06);
-}
-
-button[type="submit"]:active {
-  transform: scale(0.98);
-}
-
-.qty-dec,
-.qty-inc {
-  border: none;
-  color: #ffffff;
-  font-weight: 700;
-  padding: 5px 11px;
-  font-size: 0.95rem;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.qty-inc {
-  background: linear-gradient(135deg, #16a34a, #22c55e);
-  box-shadow: 0 3px 8px rgba(22, 163, 74, 0.28);
 }
 
 .qty-dec {
   background: linear-gradient(135deg, #ea580c, #f59e0b);
-  box-shadow: 0 3px 8px rgba(234, 88, 12, 0.25);
+  padding: 5px 11px;
 }
 
-.cart-panel {
-  background-color: rgba(255, 255, 255, 0.96);
-  border: 1px solid #b7e1c4;
-  border-top: 4px solid #16a34a;
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 22px;
-  box-shadow: 0 10px 24px rgba(20, 92, 46, 0.1);
-}
-
-.cart-panel h3 {
-  color: #146534;
-  margin-bottom: 10px;
+.qty-inc {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  padding: 5px 11px;
 }
 
 .cart-row {
@@ -247,7 +206,7 @@ input:focus,
 select:focus {
   outline: none;
   border-color: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
 }
 
 .confirmation-box {
@@ -255,7 +214,7 @@ select:focus {
   background-color: #ecfdf3;
   border: 1px solid #86efac;
   border-left: 5px solid #16a34a;
-  border-radius: 11px;
+  border-radius: 10px;
   padding: 14px;
 }
 
@@ -268,7 +227,7 @@ select:focus {
   background-color: #f6fcf8;
   border: 1px solid #c6e6d1;
   border-left: 4px solid #16a34a;
-  border-radius: 11px;
+  border-radius: 10px;
   padding: 12px;
   margin-bottom: 10px;
 }
@@ -293,3 +252,4 @@ select:focus {
   color: #4b6b55;
   font-size: 0.92rem;
 }
+
