@@ -14,7 +14,11 @@
       count += item.qty;
       total += item.qty * item.price;
     }
-    return { count, total };
+    return {
+      count,
+      total,
+      items: cart.map((item) => ({ ...item }))
+    };
   }
 
   function clearCart() {
@@ -173,5 +177,6 @@
     renderCart();
   });
 })();
+
 
 
