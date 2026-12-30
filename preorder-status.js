@@ -1,5 +1,10 @@
 (() => {
   const ORDERS_KEY = "greenleaf_canteen_orders_v1";
+  const ALLOWED_SLOTS = [
+    "Break Time (10:30 AM - 10:45 AM)",
+    "Lunch Time (12:45 PM - 01:15 PM)",
+    "Evening Break Time (04:15 PM - 04:30 PM)"
+  ];
   let tokenBase = 100;
 
   function loadOrders() {
@@ -79,6 +84,11 @@
     const box = document.getElementById("order-confirmation");
     if (!box) return;
     box.hidden = false;
+    const itemsLabel =
+      order.items && order.items.length > 0
+        ? order.items.map((i) => `${i.name} x${i.qty}`).join(", ")
+        : `${order.itemCount || 1} item(s)`;
+
     box.innerHTML = `
       <h4>Pre-Order Confirmed!</h4>
       <p><strong>Token Number:</strong> ${order.token}</p>
@@ -86,6 +96,7 @@
       <p><strong>Roll Number:</strong> ${order.studentRoll}</p>
       <p><strong>Student ID Card Number:</strong> ${order.studentId}</p>
       <p><strong>Pickup Time Slot:</strong> ${order.pickupSlot}</p>
+      <p><strong>Items:</strong> ${itemsLabel}</p>
       <p><strong>Total Amount:</strong> ₹${order.total} • <strong>Status:</strong> ${order.status}</p>
     `;
   }
@@ -96,8 +107,8 @@
     if (!(form instanceof HTMLFormElement)) return;
 
     const cartSummary = readCartSnapshot();
-    if (cartSummary.count === 0) {
-      alert("முதலில் மெனுவிலிருந்து குறைந்தது ஒரு ஐட்டத்தை Cart-ல் சேர்க்கவும்.");
+    if (!cartSummary || cartSummary.count === 0) {
+      alert("Please add at least one item from the menu to the cart first.");
       return;
     }
 
@@ -107,7 +118,12 @@
     const pickupSlot = document.getElementById("pickup-slot")?.value || "";
 
     if (!studentName || !studentRoll || !studentId || !pickupSlot) {
-      alert("Student Name, Roll Number, ID Card Number மற்றும் Pickup Slot நிரப்பவும்.");
+      alert("Please fill in Student Name, Roll Number, ID Card Number, and Pickup Slot.");
+      return;
+    }
+
+    if (!ALLOWED_SLOTS.includes(pickupSlot)) {
+      alert("Pre-orders are allowed only during Break Time, Lunch Time, or Evening Break Time.");
       return;
     }
 
@@ -147,3 +163,4 @@
     renderHistory();
   });
 })();
+
