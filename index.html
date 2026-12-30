@@ -54,8 +54,54 @@
         </article>
       </div>
     </section>
+
+    <section class="preorder-section" id="preorder-section">
+      <h3>Pre-Order & Token Details</h3>
+      <form id="preorder-form" class="preorder-form">
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Student Name</span>
+            <input type="text" id="student-name" name="studentName" placeholder="e.g., Abigail Brigita A" required />
+          </label>
+
+          <label class="form-field">
+            <span>Student Roll Number</span>
+            <input type="text" id="student-roll" name="studentRoll" placeholder="e.g., 26CS003" required />
+          </label>
+
+          <label class="form-field">
+            <span>Student ID Card Number</span>
+            <input type="text" id="student-id" name="studentId" placeholder="e.g., LICET-2026-003" required />
+          </label>
+
+          <label class="form-field">
+            <span>Pickup Time Slot</span>
+            <select id="pickup-slot" name="pickupSlot" required>
+              <option value="">Select slot</option>
+              <option value="12:30 PM - 12:45 PM">12:30 PM - 12:45 PM</option>
+              <option value="12:45 PM - 01:00 PM">12:45 PM - 01:00 PM</option>
+              <option value="01:00 PM - 01:15 PM">01:00 PM - 01:15 PM</option>
+              <option value="04:15 PM - 04:30 PM">04:15 PM - 04:30 PM</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-submit-order">Generate Token & Place Pre-Order</button>
+      </form>
+
+      <div id="order-confirmation" class="order-confirmation" hidden></div>
+    </section>
+
+    <section class="history-section" id="order-history-section">
+      <h3>Order History</h3>
+      <div id="order-history-list" class="order-history-list">
+        <p class="empty-msg">No pre-orders placed yet.</p>
+      </div>
+    </section>
   </main>
 
   <script src="script.js"></script>
+  <script src="preorder-status.js"></script>
 </body>
 </html>
+
